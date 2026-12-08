@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "settings": [
+    {
+      "id": "ui.hud.opacity",
+      "category": "UI",
+      "type": "number",
+      "default": 0.94,
+      "min": 0.6,
+      "max": 1,
+      "step": 0.02,
+      "decimals": 2,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.ui.hud_opacity",
+      "description_key": "tuning.ui.hud_opacity.description",
+      "tags": [
+        "hud",
+        "opacity",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "ui.reduced_motion",
+      "category": "UI",
+      "type": "boolean",
+      "default": false,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.ui.reduced_motion",
+      "description_key": "tuning.ui.reduced_motion.description",
+      "tags": [
+        "motion",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "gameplay.quiz.round_length",
+      "category": "Gameplay",
+      "type": "number",
+      "default": 10,
+      "min": 5,
+      "max": 20,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.count",
+      "apply_mode": "NEXT_RUN",
+      "integrity": "GAMEPLAY",
+      "label_key": "tuning.gameplay.round_length",
+      "description_key": "tuning.gameplay.round_length.description",
+      "tags": [
+        "quiz",
+        "round",
+        "length"
+      ]
+    },
+    {
+      "id": "gameplay.quiz.base_points",
+      "category": "Gameplay",
+      "type": "number",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 10,
+      "decimals": 0,
+      "unit_key": "unit.points",
+      "apply_mode": "NEXT_RUN",
+      "integrity": "GAMEPLAY",
+      "label_key": "tuning.gameplay.base_points",
+      "description_key": "tuning.gameplay.base_points.description",
+      "tags": [
+        "score",
+        "points"
+      ]
+    },
+    {
+      "id": "gameplay.quiz.combo_bonus",
+      "category": "Gameplay",
+      "type": "number",
+      "default": 25,
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "decimals": 0,
+      "unit_key": "unit.points",
+      "apply_mode": "NEXT_RUN",
+      "integrity": "GAMEPLAY",
+      "label_key": "tuning.gameplay.combo_bonus",
+      "description_key": "tuning.gameplay.combo_bonus.description",
+      "tags": [
+        "combo",
+        "streak",
+        "bonus"
+      ]
+    },
+    {
+      "id": "gameplay.quiz.hint_penalty",
+      "category": "Gameplay",
+      "type": "number",
+      "default": 30,
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "decimals": 0,
+      "unit_key": "unit.points",
+      "apply_mode": "NEXT_ACTION",
+      "integrity": "GAMEPLAY",
+      "label_key": "tuning.gameplay.hint_penalty",
+      "description_key": "tuning.gameplay.hint_penalty.description",
+      "tags": [
+        "hint",
+        "spelling"
+      ]
+    },
+    {
+      "id": "audio.master.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": 0,
+      "min": -30,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.audio.master",
+      "description_key": "tuning.audio.master.description",
+      "tags": [
+        "master",
+        "volume"
+      ]
+    },
+    {
+      "id": "audio.master.muted",
+      "category": "Audio",
+      "type": "boolean",
+      "default": false,
+      "unit_key": "unit.none",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.audio.mute",
+      "description_key": "tuning.audio.mute.description",
+      "tags": [
+        "mute"
+      ]
+    },
+    {
+      "id": "audio.sfx.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": -4,
+      "min": -40,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.audio.sfx",
+      "description_key": "tuning.audio.sfx.description",
+      "tags": [
+        "sfx",
+        "volume"
+      ]
+    },
+    {
+      "id": "audio.ui.volume_db",
+      "category": "Audio",
+      "type": "number",
+      "default": -6,
+      "min": -40,
+      "max": 0,
+      "step": 1,
+      "decimals": 0,
+      "unit_key": "unit.db",
+      "apply_mode": "LIVE",
+      "integrity": "COSMETIC",
+      "label_key": "tuning.audio.ui",
+      "description_key": "tuning.audio.ui.description",
+      "tags": [
+        "ui",
+        "volume"
+      ]
+    }
+  ]
+}

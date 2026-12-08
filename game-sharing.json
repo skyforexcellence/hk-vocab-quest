@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "title": "Vocab Quest 詞彙闖關",
+  "description": "專為香港中學生設計的 2D 英文詞彙闖關遊戲，收錄 2,000 個五級難度詞彙，支援詞義選擇、例句填空、拼字挑戰、錯詞複習與詞庫搜尋。",
+  "defaultCaptions": {
+    "x": "正在玩 Vocab Quest 詞彙闖關！五級 2,000 個香港中學英文詞彙，隨時練習詞義、例句填空與拼字。",
+    "facebook": "Vocab Quest 詞彙闖關：專為香港中學生設計的五級英文詞彙測驗遊戲，收錄 2,000 個精選詞彙與錯詞複習。",
+    "reddit": "Vocab Quest 詞彙闖關 — 5-tier Hong Kong secondary English vocabulary quiz game with 2,000 words.",
+    "discord": "來挑戰 Vocab Quest 詞彙闖關！五級難度、2,000 個英文詞彙，支援中英配對、例句填空與拼字。"
+  },
+  "assets": {
+    "og": "assets/share/og.png",
+    "favicon": "assets/share/favicon.png"
+  }
+}

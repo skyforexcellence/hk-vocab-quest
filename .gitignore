@@ -1,0 +1,8 @@
+# Godot 4 generated cache and local exports
+.godot/
+dist/
+captures/
+node_modules/
+.DS_Store
+*.tmp
+*.log
