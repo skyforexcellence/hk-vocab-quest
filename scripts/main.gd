@@ -79,6 +79,7 @@ var _quiz_spelling_sub: Label
 var _quiz_spelling_tiles_grid: GridContainer
 var _quiz_hint_btn: Button
 var _quiz_submit_btn: Button
+var _quiz_speak_button: MenuButton
 var _quiz_feedback_panel: PanelContainer
 var _quiz_feedback_title: Label
 var _quiz_feedback_answer: Label
@@ -93,6 +94,8 @@ var _result_combo_value: Label
 var _result_time_value: Label
 var _result_summary_label: Label
 var _result_breakdown_list: VBoxContainer
+var _result_stat_grid: GridContainer
+var _result_actions_grid: GridContainer
 var _result_retry_wrong_btn: Button
 var _result_play_again_btn: Button
 
@@ -113,6 +116,7 @@ func _ready() -> void:
 	_session = QuizSession.new()
 	_selected_level = SaveStore.get_selected_level()
 	_selected_mode = SaveStore.get_selected_mode()
+	VocabTheme.set_ui_scale(_font_scale_for_width(get_viewport_rect().size.x))
 
 	_build_shell()
 	_build_home_screen()
@@ -491,6 +495,17 @@ func _build_quiz_screen() -> void:
 	_quiz_sub_text = VocabTheme.make_label("", 16, VocabTheme.COL_GOLD, false, true, HORIZONTAL_ALIGNMENT_CENTER)
 	q_v.add_child(_quiz_sub_text)
 
+	_quiz_speak_button = MenuButton.new()
+	_quiz_speak_button.text = I18n.t("quiz.speak")
+	_quiz_speak_button.custom_minimum_size = Vector2(0, 46)
+	_quiz_speak_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	VocabTheme.style_button(_quiz_speak_button, "secondary", VocabTheme.COL_SKY, 16, 12)
+	_quiz_speak_button.get_popup().add_item(I18n.t("quiz.speak.word"), 0)
+	_quiz_speak_button.get_popup().add_item(I18n.t("quiz.speak.example"), 1)
+	_quiz_speak_button.get_popup().id_pressed.connect(_on_speak_menu_selected)
+	AudioDirector.register_button(_quiz_speak_button)
+	q_v.add_child(_quiz_speak_button)
+
 	_quiz_options_box = VBoxContainer.new()
 	_quiz_options_box.add_theme_constant_override("separation", 7)
 	q_v.add_child(_quiz_options_box)
@@ -621,24 +636,27 @@ func _build_result_screen() -> void:
 	_result_title_label = VocabTheme.make_label("", 28, VocabTheme.COL_GOLD, true, false)
 	head_row.add_child(_result_title_label)
 
-	var stat_grid := GridContainer.new()
-	stat_grid.columns = 4
-	stat_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stat_grid.add_theme_constant_override("h_separation", 8)
-	stat_grid.add_theme_constant_override("v_separation", 8)
-	top_v.add_child(stat_grid)
+	_result_stat_grid = GridContainer.new()
+	_result_stat_grid.columns = 4
+	_result_stat_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_result_stat_grid.add_theme_constant_override("h_separation", 8)
+	_result_stat_grid.add_theme_constant_override("v_separation", 8)
+	top_v.add_child(_result_stat_grid)
 
-	_result_score_value = _add_stat_tile(stat_grid, I18n.t("result.score"), VocabTheme.COL_GOLD)
-	_result_accuracy_value = _add_stat_tile(stat_grid, I18n.t("result.accuracy"), VocabTheme.COL_EMERALD)
-	_result_combo_value = _add_stat_tile(stat_grid, I18n.t("result.combo"), VocabTheme.COL_SKY)
-	_result_time_value = _add_stat_tile(stat_grid, I18n.t("result.time"), VocabTheme.COL_TEXT_PRIMARY)
+	_result_score_value = _add_stat_tile(_result_stat_grid, I18n.t("result.score"), VocabTheme.COL_GOLD)
+	_result_accuracy_value = _add_stat_tile(_result_stat_grid, I18n.t("result.accuracy"), VocabTheme.COL_EMERALD)
+	_result_combo_value = _add_stat_tile(_result_stat_grid, I18n.t("result.combo"), VocabTheme.COL_SKY)
+	_result_time_value = _add_stat_tile(_result_stat_grid, I18n.t("result.time"), VocabTheme.COL_TEXT_PRIMARY)
 
 	_result_summary_label = VocabTheme.make_label("", 14, VocabTheme.COL_TEXT_SECONDARY, false, true, HORIZONTAL_ALIGNMENT_CENTER)
 	top_v.add_child(_result_summary_label)
 
-	var act_row := HBoxContainer.new()
-	act_row.add_theme_constant_override("separation", 10)
-	top_v.add_child(act_row)
+	_result_actions_grid = GridContainer.new()
+	_result_actions_grid.columns = 3
+	_result_actions_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_result_actions_grid.add_theme_constant_override("h_separation", 10)
+	_result_actions_grid.add_theme_constant_override("v_separation", 10)
+	top_v.add_child(_result_actions_grid)
 
 	_result_retry_wrong_btn = Button.new()
 	_result_retry_wrong_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -646,7 +664,7 @@ func _build_result_screen() -> void:
 	VocabTheme.style_button(_result_retry_wrong_btn, "selected", VocabTheme.COL_CORAL, 15, 12)
 	_result_retry_wrong_btn.pressed.connect(_on_retry_round_wrong)
 	AudioDirector.register_button(_result_retry_wrong_btn)
-	act_row.add_child(_result_retry_wrong_btn)
+	_result_actions_grid.add_child(_result_retry_wrong_btn)
 
 	_result_play_again_btn = Button.new()
 	_result_play_again_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -655,7 +673,7 @@ func _build_result_screen() -> void:
 	VocabTheme.style_button(_result_play_again_btn, "primary", VocabTheme.COL_GOLD, 16, 12)
 	_result_play_again_btn.pressed.connect(_on_play_again)
 	AudioDirector.register_button(_result_play_again_btn)
-	act_row.add_child(_result_play_again_btn)
+	_result_actions_grid.add_child(_result_play_again_btn)
 
 	var home_btn := Button.new()
 	home_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -664,7 +682,7 @@ func _build_result_screen() -> void:
 	VocabTheme.style_button(home_btn, "secondary", VocabTheme.COL_SKY, 15, 12)
 	home_btn.pressed.connect(_show_home)
 	AudioDirector.register_button(home_btn)
-	act_row.add_child(home_btn)
+	_result_actions_grid.add_child(home_btn)
 
 	var list_panel := _register_surface(PanelContainer.new())
 	list_panel.add_theme_stylebox_override("panel", VocabTheme.make_panel_style(VocabTheme.COL_PANEL, VocabTheme.COL_PANEL_BORDER, 16, 1, 16, 14))
@@ -890,6 +908,7 @@ func _build_pause_overlay() -> void:
 # NAVIGATION & REFRESH
 # ==============================================================================
 func _set_active_screen(screen_name: String) -> void:
+	_cancel_speech()
 	_screen = screen_name
 	_paused = false
 	AudioDirector.set_game_paused(false)
@@ -1012,6 +1031,8 @@ func _toggle_pause() -> void:
 	if _screen != "quiz":
 		return
 	_paused = not _paused
+	if _paused:
+		_cancel_speech()
 	_pause_overlay.visible = _paused
 	AudioDirector.set_game_paused(_paused)
 
@@ -1021,6 +1042,7 @@ func _render_current_question() -> void:
 	if q.is_empty():
 		_finish_round()
 		return
+	_cancel_speech()
 
 	if _session.review_only:
 		_quiz_level_label.text = I18n.t("quiz.review_tag")
@@ -1041,7 +1063,7 @@ func _render_current_question() -> void:
 
 	if q_type == "meaning":
 		_quiz_main_text.text = str(q.word)
-		_quiz_main_text.add_theme_font_size_override("font_size", 34)
+		VocabTheme.apply_font_size(_quiz_main_text, 34)
 		_quiz_sub_text.text = "(%s)" % str(q.pos)
 		_quiz_sub_text.visible = true
 		_quiz_options_box.visible = true
@@ -1049,7 +1071,7 @@ func _render_current_question() -> void:
 		_bind_choice_options(q.options as Array)
 	elif q_type == "cloze":
 		_quiz_main_text.text = str(q.cloze_sentence)
-		_quiz_main_text.add_theme_font_size_override("font_size", 21)
+		VocabTheme.apply_font_size(_quiz_main_text, 21)
 		_quiz_sub_text.text = "(%s) %s" % [str(q.pos), str(q.zh)]
 		_quiz_sub_text.visible = true
 		_quiz_options_box.visible = true
@@ -1057,7 +1079,7 @@ func _render_current_question() -> void:
 		_bind_choice_options(q.options as Array)
 	else:
 		_quiz_main_text.text = "%s (%s)" % [str(q.zh), str(q.pos)]
-		_quiz_main_text.add_theme_font_size_override("font_size", 26)
+		VocabTheme.apply_font_size(_quiz_main_text, 26)
 		_quiz_sub_text.text = str(q.cloze_sentence)
 		_quiz_sub_text.visible = true
 		_quiz_options_box.visible = false
@@ -1072,6 +1094,59 @@ func _update_quiz_score_hud() -> void:
 	if _session.combo >= 2:
 		txt += " ・ " + I18n.t("quiz.combo", {"combo": _session.combo})
 	_quiz_score_label.text = txt
+
+
+func _on_speak_menu_selected(item_id: int) -> void:
+	var q := _session.current_question()
+	if q.is_empty():
+		return
+	var speech_text := str(q.word)
+	if item_id == 1:
+		if not _session.answered_current and str(q.type) in ["cloze", "spelling"]:
+			speech_text = str(q.cloze_sentence).replace("________", "…")
+		else:
+			speech_text = str(q.example)
+	_speak_english(speech_text)
+
+
+func _speak_english(text: String) -> void:
+	var clean_text := text.strip_edges()
+	if clean_text.is_empty():
+		return
+	if not OS.has_feature("web"):
+		push_warning("English text-to-speech is available in the web version.")
+		return
+	var js := """
+	(() => {
+		if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return false;
+		const utterance = new SpeechSynthesisUtterance(%s);
+		const voices = window.speechSynthesis.getVoices();
+		const preferences = ["en-HK", "en-GB", "en-US", "en-AU"];
+		let selected = null;
+		for (const language of preferences) {
+			selected = voices.find((voice) => voice.lang.toLowerCase() === language.toLowerCase());
+			if (selected) break;
+		}
+		if (selected) {
+			utterance.voice = selected;
+			utterance.lang = selected.lang;
+		} else {
+			utterance.lang = "en-GB";
+		}
+		utterance.rate = 0.9;
+		window.speechSynthesis.cancel();
+		window.speechSynthesis.speak(utterance);
+		return true;
+	})()
+	""" % JSON.stringify(clean_text)
+	var started: Variant = JavaScriptBridge.eval(js, true)
+	if started == false:
+		push_warning("This browser does not support speech synthesis.")
+
+
+func _cancel_speech() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("if (window.speechSynthesis) window.speechSynthesis.cancel();", true)
 
 
 func _bind_choice_options(options: Array) -> void:
@@ -1501,13 +1576,27 @@ func _apply_responsive_layout() -> void:
 	var shell_w := minf(avail_w, 920.0)
 	_shell_box.custom_minimum_size = Vector2(shell_w, avail_h)
 
-	var compact := avail_w < 680.0
+	var phone := avail_w < 600.0
+	var tablet := avail_w >= 600.0 and avail_w < 960.0
+	VocabTheme.set_ui_scale(1.22 if phone else (1.10 if tablet else 1.0), self)
 	if _level_grid != null:
-		_level_grid.columns = 2 if compact else 5
+		_level_grid.columns = 2 if phone else (3 if tablet else 5)
 	if _mode_grid != null:
-		_mode_grid.columns = 2 if compact else 4
+		_mode_grid.columns = 2 if phone or tablet else 4
 	if _quiz_spelling_tiles_grid != null:
-		_quiz_spelling_tiles_grid.columns = 5 if compact else 7
+		_quiz_spelling_tiles_grid.columns = 5 if phone else 7
+	if _result_stat_grid != null:
+		_result_stat_grid.columns = 2 if avail_w < 960.0 else 4
+	if _result_actions_grid != null:
+		_result_actions_grid.columns = 1 if phone else (2 if tablet else 3)
+
+
+func _font_scale_for_width(width: float) -> float:
+	if width < 600.0:
+		return 1.22
+	if width < 960.0:
+		return 1.10
+	return 1.0
 
 
 func _read_safe_insets() -> Dictionary:

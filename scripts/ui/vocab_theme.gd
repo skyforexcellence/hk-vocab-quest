@@ -18,6 +18,30 @@ const COL_EMERALD := Color(0.204, 0.827, 0.600, 1.0)
 const COL_CORAL := Color(0.965, 0.388, 0.451, 1.0)
 const COL_SKY := Color(0.220, 0.741, 0.973, 1.0)
 
+static var _ui_scale: float = 1.0
+
+
+static func set_ui_scale(scale: float, root: Control = null) -> void:
+	_ui_scale = clampf(scale, 1.0, 1.35)
+	if root != null:
+		_apply_ui_scale_recursive(root)
+
+
+static func scaled_font_size(size: int) -> int:
+	return maxi(10, int(round(float(size) * _ui_scale)))
+
+
+static func apply_font_size(control: Control, size: int) -> void:
+	control.set_meta("vq_base_font_size", size)
+	control.add_theme_font_size_override("font_size", scaled_font_size(size))
+
+
+static func _apply_ui_scale_recursive(node: Node) -> void:
+	if node is Control and node.has_meta("vq_base_font_size"):
+		apply_font_size(node as Control, int(node.get_meta("vq_base_font_size")))
+	for child: Node in node.get_children():
+		_apply_ui_scale_recursive(child)
+
 
 static func make_panel_style(
 	bg: Color = COL_PANEL,
@@ -52,7 +76,7 @@ static func style_button(
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_override("font", FONT_BOLD if variant == "primary" else FONT_MEDIUM)
-	button.add_theme_font_size_override("font_size", font_size)
+	apply_font_size(button, font_size)
 
 	var normal_bg := Color(0.114, 0.173, 0.271, 0.94)
 	var hover_bg := Color(0.153, 0.227, 0.349, 0.98)
@@ -120,7 +144,7 @@ static func style_button(
 
 static func style_line_edit(edit: LineEdit, font_size: int = 16) -> void:
 	edit.add_theme_font_override("font", FONT_REGULAR)
-	edit.add_theme_font_size_override("font_size", font_size)
+	apply_font_size(edit, font_size)
 	var normal := make_panel_style(Color(0.055, 0.086, 0.145, 0.96), Color(0.36, 0.54, 0.80, 0.55), 12, 1, 14, 10)
 	var focus := make_panel_style(Color(0.067, 0.106, 0.176, 0.98), COL_GOLD, 12, 2, 14, 10)
 	edit.add_theme_stylebox_override("normal", normal)
@@ -153,7 +177,7 @@ static func make_label(
 	var lbl := Label.new()
 	lbl.text = text
 	lbl.add_theme_font_override("font", FONT_BOLD if bold else FONT_REGULAR)
-	lbl.add_theme_font_size_override("font_size", size)
+	apply_font_size(lbl, size)
 	lbl.add_theme_color_override("font_color", color)
 	lbl.horizontal_alignment = align
 	if wrap:
