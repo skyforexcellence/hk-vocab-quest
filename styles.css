@@ -49,8 +49,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   padding: calc(18px + var(--safe-top)) calc(28px + var(--safe-right)) calc(20px + var(--safe-bottom)) calc(28px + var(--safe-left));
 }
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; margin: 0 auto 34px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: -.03em; font-size: 1.18rem; }
+.brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: -.03em; font-size: 1.08rem; }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #172033; background: linear-gradient(135deg, #ffe69b, #e5a931); font-size: .83rem; font-weight: 900; box-shadow: 0 8px 24px rgba(244, 193, 93, .23); }
+.home-intro #home-title { font-size: clamp(2rem, 3.4vw, 3.2rem); overflow-wrap: anywhere; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .quiet-button, .button, .icon-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 13px; cursor: pointer; font-weight: 700; text-decoration: none; transition: transform .16s ease, border-color .16s ease, background .16s ease; }
 .quiet-button { color: #c2cfe1; background: transparent; border-color: var(--line); }
@@ -166,13 +167,13 @@ select option { color: var(--text); background: #111c30; }
 @media (max-width: 620px) {
   .app-shell { padding-top: calc(12px + var(--safe-top)); padding-right: calc(14px + var(--safe-right)); padding-bottom: calc(16px + var(--safe-bottom)); padding-left: calc(14px + var(--safe-left)); }
   .site-header { margin-bottom: 22px; min-height: 44px; }
-  .brand { gap: 8px; font-size: 1.02rem; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+  .brand { gap: 7px; font-size: .8rem; }
+  .brand-mark { width: 32px; height: 32px; border-radius: 10px; }
   .header-actions { gap: 5px; }
   .header-actions .quiet-button { min-height: 40px; padding: 7px 10px; font-size: .82rem; }
   .home-layout { gap: 18px; }
   .home-intro .eyebrow { font-size: .68rem; }
-  .home-intro h1 { margin-bottom: 8px; font-size: clamp(2.15rem, 10vw, 3rem); }
+  .home-intro #home-title { margin-bottom: 8px; font-size: clamp(1.45rem, 8.1vw, 2.25rem); letter-spacing: -.04em; }
   .home-intro .lead { margin-bottom: 14px; font-size: .98rem; line-height: 1.6; }
   .mastery-card { padding: 14px; border-radius: 17px; }
   .mastery-heading { font-size: .82rem; }
@@ -220,7 +221,10 @@ select option { color: var(--text); background: #111c30; }
 }
 @media (max-width: 360px) {
   .app-shell { padding-right: calc(10px + var(--safe-right)); padding-left: calc(10px + var(--safe-left)); }
+  .brand { gap: 5px; font-size: .68rem; }
+  .brand-mark { width: 28px; height: 28px; }
   .header-actions .quiet-button { padding: 7px 8px; font-size: .76rem; }
+  .home-intro #home-title { font-size: clamp(1.35rem, 7.6vw, 1.65rem); }
   .level-card { padding: 9px; }
   .home-side { padding-right: 11px; padding-left: 11px; }
   .quiz-meta { font-size: .76rem; }
