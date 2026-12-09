@@ -58,6 +58,7 @@ var _level_grid: GridContainer
 var _level_cards: Dictionary = {}
 var _mode_grid: GridContainer
 var _mode_buttons: Dictionary = {}
+var _home_sub_actions: GridContainer
 var _home_start_btn: Button
 var _home_review_btn: Button
 var _home_dict_btn: Button
@@ -66,6 +67,7 @@ var _home_dict_btn: Button
 var _quiz_level_label: Label
 var _quiz_progress_label: Label
 var _quiz_score_label: Label
+var _quiz_hud_grid: GridContainer
 var _quiz_progress_bar: ProgressBar
 var _quiz_mode_badge: Label
 var _quiz_prompt_title: Label
@@ -392,9 +394,11 @@ func _build_home_screen() -> void:
 	AudioDirector.register_button(_home_start_btn)
 	actions_box.add_child(_home_start_btn)
 
-	var sub_actions := HBoxContainer.new()
-	sub_actions.add_theme_constant_override("separation", 10)
-	actions_box.add_child(sub_actions)
+	_home_sub_actions = GridContainer.new()
+	_home_sub_actions.columns = 2
+	_home_sub_actions.add_theme_constant_override("h_separation", 10)
+	_home_sub_actions.add_theme_constant_override("v_separation", 8)
+	actions_box.add_child(_home_sub_actions)
 
 	_home_review_btn = Button.new()
 	_home_review_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -402,7 +406,7 @@ func _build_home_screen() -> void:
 	VocabTheme.style_button(_home_review_btn, "secondary", VocabTheme.COL_CORAL, 15, 12)
 	_home_review_btn.pressed.connect(_show_review)
 	AudioDirector.register_button(_home_review_btn)
-	sub_actions.add_child(_home_review_btn)
+	_home_sub_actions.add_child(_home_review_btn)
 
 	_home_dict_btn = Button.new()
 	_home_dict_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -411,7 +415,7 @@ func _build_home_screen() -> void:
 	VocabTheme.style_button(_home_dict_btn, "secondary", VocabTheme.COL_SKY, 15, 12)
 	_home_dict_btn.pressed.connect(_show_dictionary)
 	AudioDirector.register_button(_home_dict_btn)
-	sub_actions.add_child(_home_dict_btn)
+	_home_sub_actions.add_child(_home_dict_btn)
 
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 10)
@@ -447,9 +451,12 @@ func _build_quiz_screen() -> void:
 	hud_v.add_theme_constant_override("separation", 8)
 	hud_panel.add_child(hud_v)
 
-	var hud_row := HBoxContainer.new()
-	hud_row.add_theme_constant_override("separation", 10)
-	hud_v.add_child(hud_row)
+	_quiz_hud_grid = GridContainer.new()
+	_quiz_hud_grid.columns = 4
+	_quiz_hud_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_quiz_hud_grid.add_theme_constant_override("h_separation", 10)
+	_quiz_hud_grid.add_theme_constant_override("v_separation", 6)
+	hud_v.add_child(_quiz_hud_grid)
 
 	var pause_btn := Button.new()
 	pause_btn.text = I18n.t("quiz.pause")
@@ -457,17 +464,17 @@ func _build_quiz_screen() -> void:
 	VocabTheme.style_button(pause_btn, "ghost", VocabTheme.COL_TEXT_PRIMARY, 14, 10)
 	pause_btn.pressed.connect(_toggle_pause)
 	AudioDirector.register_button(pause_btn, true)
-	hud_row.add_child(pause_btn)
+	_quiz_hud_grid.add_child(pause_btn)
 
 	_quiz_level_label = VocabTheme.make_label("", 14, VocabTheme.COL_GOLD, true, false)
 	_quiz_level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hud_row.add_child(_quiz_level_label)
+	_quiz_hud_grid.add_child(_quiz_level_label)
 
 	_quiz_progress_label = VocabTheme.make_label("", 14, VocabTheme.COL_TEXT_SECONDARY, true, false, HORIZONTAL_ALIGNMENT_CENTER)
-	hud_row.add_child(_quiz_progress_label)
+	_quiz_hud_grid.add_child(_quiz_progress_label)
 
 	_quiz_score_label = VocabTheme.make_label("", 14, VocabTheme.COL_EMERALD, true, false, HORIZONTAL_ALIGNMENT_RIGHT)
-	hud_row.add_child(_quiz_score_label)
+	_quiz_hud_grid.add_child(_quiz_score_label)
 
 	_quiz_progress_bar = ProgressBar.new()
 	_quiz_progress_bar.custom_minimum_size = Vector2(0, 8)
@@ -1583,8 +1590,15 @@ func _apply_responsive_layout() -> void:
 		_level_grid.columns = 2 if phone else (3 if tablet else 5)
 	if _mode_grid != null:
 		_mode_grid.columns = 2 if phone or tablet else 4
+		for mode_id: String in _mode_buttons:
+			var mode_button: Button = _mode_buttons[mode_id]
+			mode_button.text = I18n.t("mode." + mode_id) if phone else "%s\n%s" % [I18n.t("mode." + mode_id), I18n.t("mode." + mode_id + ".desc")]
+	if _home_sub_actions != null:
+		_home_sub_actions.columns = 1 if phone else 2
 	if _quiz_spelling_tiles_grid != null:
 		_quiz_spelling_tiles_grid.columns = 5 if phone else 7
+	if _quiz_hud_grid != null:
+		_quiz_hud_grid.columns = 2 if phone else 4
 	if _result_stat_grid != null:
 		_result_stat_grid.columns = 2 if avail_w < 960.0 else 4
 	if _result_actions_grid != null:
